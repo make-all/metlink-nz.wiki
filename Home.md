@@ -21,4 +21,4 @@ The Metlink integration should then show up in the HACS Integrations list.
 
 After installing and restarting Home Assistant, go into the `Configuration` screen and select `Integrations`.  Click the `+ Add Integration` button, and search for "Metlink".
 
-
+![Integration](../images/integration.png)
