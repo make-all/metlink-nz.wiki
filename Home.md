@@ -41,7 +41,7 @@ If you want to keep adding more stops, you can tick the checkbox.
 
 # How can I see the data in my Dashboard?
 
-Here is a sample using a standard Entities cad with data for 4 stops: WELL (Wellington Train Station), 5016 (Wellington Station Bus Stop D), showing 3 departures, LAMB (Lambton Quay Cable Car), and 9999 (Day's Bay Wharf).
+Here is a sample using a standard Entities card with data for 4 stops: WELL (Wellington Train Station), 5016 (Wellington Station Bus Stop D), showing 3 departures, LAMB (Lambton Quay Cable Car), and 9999 (Day's Bay Wharf).
 
 ![Example](images/sample.png)
 
@@ -90,3 +90,23 @@ entities:
   - entity: sensor.metlink_LAMB
   - entity: sensor.metlink_9999
 ```
+
+# What if I move?
+
+The stop configuration can be changed after installation.  If you need to change your API key for some reason, you will need to delete the whole integration and set it up again.
+
+In the `Configuration` menu, select `Integrations`.
+
+![Reconfigure](images/installed.png)
+
+Find the Metlink integration and click on `Configure`.
+
+![Options](images/options.png)
+
+To add another stop, fill in the details the same as in the initial configuration step, except there is no checkbox because you can easily re-enter the configuration to add another.
+
+At the top, is a dropdown with existing stops.
+
+![Remove](images/remove.png)
+
+Unchecking a stop and submitting will remove it from the configuration.  You can leave the rest of the form blank if you are removing stops.
