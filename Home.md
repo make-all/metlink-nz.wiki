@@ -22,3 +22,71 @@ The Metlink integration should then show up in the HACS Integrations list.
 After installing and restarting Home Assistant, go into the `Configuration` screen and select `Integrations`.  Click the `+ Add Integration` button, and search for "Metlink".
 
 ![Integration](images/integration.png)
+
+When installing, you will be prompted for an API key.  Keys can be obtained by registering at the [Metlink Developer Portal](https://opendata.metlink.org.nz/).  After registering, you will need to subscribe to the Metlink Open Data API (which is currently the only API offered, though they confusingly list it twice to leave you wondering which one you need to subscribe to - either will do)
+
+![API key](images/apikey.png)
+
+After a valid API key has been entered, you will be prompted for the first stop to setup.
+
+![Stop config](images/config.png)
+
+Only the first field, `Stop ID` is mandatory.  This should be the four digit number from the bus or ferry stop sign, or the 4 letter code for the train or cable car stop.  If you don't know, the main [Metlink](https://metlink.org.nz/) website will tell you - click on the stop on the map to see it.
+
+The fields `Route filter` and `Destination filter` are optional, in case there are a large number of buses passing through a stop, and you are only interested in a particular one.  The route filter should be the route number for buses, or the three letter line abbreviation for trains. Again, these can be searched on the main Metlink site if you are not sure. The destination filter can further refine for routes that split or can be used instead if there are multiple routes to the same destination.  Only the final destination is supported for filtering, as only the stop departures predictions API is used, so no information on intermediate stops is available. Either the stop id for the final destination, or its exact name from the API data is supported (initially I thought the name would be more user friendly, until I realised the exact name used in the API can differ from the website, and may not be obvious in all cases, so beware).
+
+The `Number of departures` field can optionally be increased to track more upcoming departures. The default is to just track one at a time.  The upper limit is the number of departures returned by the API, which may depend on how many routes use the stop and how busy it is, but probably around 10 from observation.  Additional departures appear with their attributes suffixed by _2, _3, ...etc for easy extraction in lovelace cards.
+
+If you want to keep adding more stops, you can tick the checkbox.
+
+# How can I see the data in my Dashboard?
+
+Here is a sample using a standard Entities cad with data for 4 stops: WELL (Wellington Train Station), 5016 (Wellington Station Bus Stop D), showing 3 departures, LAMB (Lambton Quay Cable Car), and 9999 (Day's Bay Wharf).
+
+![Example](images/sample.png)
+
+Just simply adding the entity by itself will result in output like the _LAMB_ cable car and _9999_ ferry rows in the example above.  The output for WELL train and 5016 bus departures has been prettied up a bit by showing the `description` attribute instead of the state on the first row, and customizing the icon and title on the second row.  For subsequent departures, the second row also needs to use the `departure_2` etc attribute and explicitly set the `format` to `relative`.
+
+Unfortunately the UI editor is not able to handle attributes, so the lovelace configuration needs to be entered as code to use them. Here is the lovelace configuration for the above:
+
+```yaml
+title: Metlink
+type: entities
+entities:
+  - section:
+  - entity: sensor.metlink_WELL
+    type: attribute
+    attribute: description
+  - entity: sensor:metlink_WELL
+    name: Due
+    icon: 'mdi:clock'
+  - section
+  - entity: sensor.metlink_5016
+    type: attribute
+    attribute: description
+  - entity: sensor.metlink_5016
+    name: Due
+    icon: 'mdi:clock'
+  - entity: sensor.metlink_5016
+    type: attribute
+    attribute: description_2
+    name: Metlink 5016/2
+  - entity: sensor.metlink_5016
+    name: Due
+    icon: 'mdi:clock'
+    type: attribute
+    attribute: departure_2
+    format: relative
+  - entity: sensor.metlink_5016
+    type: attribute
+    attribute: description_3
+    name: Metlink 5016/3
+  - entity: sensor.metlink_5016
+    name: Due
+    icon: 'mdi:clock'
+    type: attribute
+    attribute: departure_3
+    format: relative
+  - entity: sensor.metlink_LAMB
+  - entity: sensor.metlink_9999
+```
