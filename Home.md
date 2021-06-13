@@ -15,10 +15,6 @@ Currently the Metlink API is free to access with no limitations stated, and no c
 
 Add the integration using HACS or by manual installation.  If you need help with manual installation, then [HACS](https://hacs.xyz/docs/installation/installation/) has very good installation instructions.
 
-Currently this repository has not yet been submitted for inclusion in the HACS default index.  So you need to add the repository to HACS before it will show up as an installable integration. On the Integrations page of HACS, click the three vertical dot menu icon in the top right corner.  In the menu, select `Custom Repositories`.  In `Add custom repository URL`, enter `https://github.com/make-all/metlink-nz`.  For `Category`, select `Integration`.
-
-The Metlink integration should then show up in the HACS Integrations list.
-
 After installing and restarting Home Assistant, go into the `Configuration` screen and select `Integrations`.  Click the `+ Add Integration` button, and search for "Metlink".
 
 ![Integration](images/integration.png)
